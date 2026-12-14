@@ -1,6 +1,6 @@
 import "../global.css";
-import React from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import React, { useEffect } from "react";
+import { Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { Slot, usePathname, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SQLiteProvider } from "expo-sqlite";
@@ -10,6 +10,31 @@ import { initDatabase } from "../database/db";
 export default function RootLayout() {
   const pathname = usePathname();
   const router = useRouter();
+
+  useEffect(() => {
+    if (Platform.OS === "web" && "serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("/sw.js")
+        .then((reg) => {
+          const cacheLoadedAssets = () => {
+            const urls = performance
+              .getEntriesByType("resource")
+              .map((entry) => entry.name)
+              .filter((url) => url.startsWith(window.location.origin));
+            urls.push(window.location.origin + "/");
+            const sw = reg.active || reg.waiting || reg.installing;
+            sw?.postMessage({ type: "CACHE_ASSETS", urls });
+          };
+
+          if (reg.active) {
+            cacheLoadedAssets();
+          } else {
+            navigator.serviceWorker.ready.then(cacheLoadedAssets);
+          }
+        })
+        .catch(() => {});
+    }
+  }, []);
 
   const kelompokMenu = [
     {

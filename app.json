@@ -4,7 +4,7 @@
     "slug": "mimilovas",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/images.jpg",
     "scheme": "mimilovas",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -26,7 +26,12 @@
     },
     "web": {
       "output": "single",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/images.jpg",
+      "name": "Mimilovas Event",
+      "shortName": "Mimilovas",
+      "display": "standalone",
+      "backgroundColor": "#F1F5F9",
+      "themeColor": "#2563EB"
     },
     "plugins": [
       "expo-router",
